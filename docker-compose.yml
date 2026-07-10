@@ -1,0 +1,28 @@
+services: 
+#Servicio de base de datos (PostgreSQL)
+  postgreSQL:
+    image: postgres:15-alpine
+    environment: 
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: Johancito7803
+      POSTGRES_DB: trabaja_io
+    #Puertos
+    ports:
+      - "5432:5432"
+#Servicio de Backend (Spring Boot) 
+  backend:
+    build: 
+      context: ./Backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgreSQL
+
+#Servicio de Frontend (React+Vite)
+  frontend:
+    build: 
+      context: ./Frontend
+    ports: 
+      - "80:80"
+    depends_on:
+      - backend
