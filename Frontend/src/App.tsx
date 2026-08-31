@@ -1,12 +1,17 @@
+import { BrowserRouter, Route, Router, Routes } from "react-router-dom";
+import React from 'react'
+import Login from "./pages/Login";
 
 function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-900">
-      <h1 className="text-4xl font-bold text-sky-400">
-        ¡Tailwind v4 Funcionando!
-      </h1>
-    </div>
-  )
+    <React.Fragment>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={ <Login/> }  />
+        </Routes>
+      </BrowserRouter>
+    </React.Fragment>
+  );
 }
 
-export default App
+export default App;
